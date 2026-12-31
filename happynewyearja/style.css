@@ -1,0 +1,54 @@
+:root{--pink:#ff5c9d;--deep:#c2185b;--soft:#ffd1e3;--paper:#fff7fa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Fraunces,serif;color:var(--deep);min-height:100vh;overflow-x:hidden;background:linear-gradient(120deg,#ff8fbc,#ffe3ee,#ffa6cb,#ff77ad);background-size:300% 300%;animation:bg 12s ease infinite}
+.script{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.4rem,6vw,4.5rem)}
+.page{display:none;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;position:relative;z-index:1}
+.page.on{display:flex}
+.page:first-child{color:#fff;text-shadow:0 2px 8px #c2185b88}
+#timer{display:flex;gap:clamp(12px,4vw,56px)}
+#timer b{display:block;font-size:clamp(2.6rem,10vw,8rem)}
+#timer b.tick{animation:pop .4s}
+button{font:italic 1.1rem Fraunces,serif;color:var(--pink);background:#fff;border:0;border-radius:99px;padding:12px 28px;cursor:pointer;box-shadow:0 6px 18px #c2185b33;transition:transform .2s}
+button:hover{transform:scale(1.1)}
+.go{animation:beat 1.6s infinite}
+.type{font-style:italic;line-height:1.7;max-width:640px;margin:auto;white-space:pre-line}
+.page:first-child .type{font-size:1.4rem}
+.card{background:var(--paper);border-radius:36px;padding:clamp(20px,4vw,48px);width:min(1150px,100%);box-shadow:0 14px 34px #c2185b33;animation:up .8s both;position:relative}
+.split{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:center}
+.pola{background:var(--soft);padding:10px 10px 44px;position:relative;box-shadow:0 8px 18px #0002;rotate:3deg;transition:scale .3s,rotate .3s}
+.pola:hover{scale:1.08;rotate:0deg;z-index:3}
+.pola>img:first-child{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.row{display:flex;justify-content:center;margin-bottom:30px}
+.row .pola{width:25%;margin:0 -6px}.row .pola:nth-child(odd){rotate:-5deg}
+.flower{position:absolute;width:clamp(80px,14vw,170px);animation:sway 3s ease-in-out infinite;pointer-events:none}
+.f1{right:-30px;bottom:-20px}.f2{left:-10px;top:-20px}
+.frame{position:relative;width:min(1100px,100%)}
+.frame img{width:100%;max-height:75vh;object-fit:cover;border-radius:18px;display:block}
+.frame h2{position:absolute;bottom:4%;width:100%;color:#fff;text-shadow:0 2px 10px #0008;line-height:.9}
+.frame b{display:block;font-size:clamp(2rem,7vw,5.5rem)}
+.box{background:var(--soft);border:3px solid var(--pink);border-radius:36px;padding:24px;align-self:stretch}
+.split .box{display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center}
+#disc{width:min(320px,100%);aspect-ratio:1;border-radius:50%;overflow:hidden;position:relative;animation:spin 8s linear infinite paused}
+#disc img{width:100%;height:100%;object-fit:cover}
+#disc:after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--soft)}
+#disc.spin{animation-play-state:running}
+.ctrl{display:flex;gap:14px}#seek{width:80%;accent-color:var(--pink)}
+#list{list-style-position:inside;width:100%}
+#list li{padding:10px;border-radius:12px;cursor:pointer;background:#fff;margin:6px 0}
+#list li.sel{background:var(--pink);color:#fff}
+.collage{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:700px;margin:10px auto 24px}
+.collage img{width:100%;aspect-ratio:1;object-fit:cover;animation:zoom .7s both}
+.a{animation:up 1s both}.r{animation:right 1s both}
+.go.a{animation:beat 1.6s infinite}
+.row .r:nth-child(2){animation-delay:.25s}.row .r:nth-child(3){animation-delay:.5s}.row .r:nth-child(4){animation-delay:.75s}
+.fall{position:fixed;top:-40px;color:#fff;pointer-events:none;animation:fall linear forwards}
+@keyframes bg{50%{background-position:100% 100%}}
+@keyframes up{from{opacity:0;transform:translateY(50px)}}
+@keyframes right{from{opacity:0;transform:translateX(-120px)}}
+@keyframes zoom{from{opacity:0;transform:scale(.3) rotate(-20deg)}}
+@keyframes beat{50%{scale:1.08}}
+@keyframes pop{50%{transform:scale(1.12)}}
+@keyframes sway{50%{transform:rotate(9deg) translateY(-8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(max-width:750px){.split{grid-template-columns:1fr}.row{flex-wrap:wrap}.row .pola{width:50%}}
